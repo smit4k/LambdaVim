@@ -1,8 +1,21 @@
+local LOGO = [[
+⠀⠀⢀⣤⣤⣤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢸⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠘⠉⠉⠙⣿⣿⣿⣷⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀
+⠀⠀⠀⠀⣴⣿⣿⣿⠟⣿⣿⣿⣷⠀⠀⠀⠀
+⠀⠀⠀⣰⣿⣿⣿⡏⠀⠸⣿⣿⣿⣇⠀⠀⠀
+⠀⠀⢠⣿⣿⣿⡟⠀⠀⠀⢻⣿⣿⣿⡆⠀⠀
+⠀⢠⣿⣿⣿⡿⠀⠀⠀⠀⠀⢿⣿⣿⣷⣤⡄
+⢀⣾⣿⣿⣿⠁⠀⠀⠀⠀⠀⠈⠿⣿⣿⣿⡇]]
+
 return {
 	"nvimdev/dashboard-nvim",
 	lazy = false, -- As https://github.com/nvimdev/dashboard-nvim/pull/450, dashboard-nvim shouldn't be lazy-loaded to properly handle stdin.
 	opts = function()
-		local logo = table.concat({
+		local logo2 = table.concat({
 			[[                                                                       ]],
 			[[                                                                     ]],
 			[[       ████ ██████           █████      ██                     ]],
@@ -15,8 +28,6 @@ return {
 			[[                                                                       ]],
 		}, "\n")
 
-		logo = string.rep("\n", 8) .. logo .. "\n\n"
-
 		local opts = {
 			theme = "doom",
 			hide = {
@@ -25,7 +36,7 @@ return {
 				statusline = false,
 			},
 			config = {
-				header = vim.split(logo, "\n"),
+				header = vim.split(string.rep("\n", 8) .. LOGO .. "\n\n", "\n"),
 				-- stylua: ignore
 				center = {
 					{ action = 'Telescope find_files', desc = " Find File", icon = " ", key = "f" },
